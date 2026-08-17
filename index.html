@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buy or rent? A decision tool</title>
+  <meta name="description" content="Answer a few questions about your money and your plans, and get a grounded buy, rent, or borderline recommendation. No data leaves your device.">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="rail-top">
+        <p class="wordmark">Buy or rent?</p>
+        <p class="rail-step" id="railStep">Step 1</p>
+        <p class="rail-label" id="railLabel">Income and debt</p>
+      </div>
+      <p class="rail-note">Your answers are calculated on this device and never leave it. Nothing is stored or shared.</p>
+    </aside>
+
+    <main class="content">
+      <header class="progress" aria-hidden="true">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-label" id="progressLabel">Step 1 of 5</p>
+      </header>
+
+      <noscript><p class="noscript">This tool needs JavaScript enabled to run. Everything is calculated in your browser — no data leaves your device.</p></noscript>
+
+      <form id="wizard" novalidate>
+        <!-- Step 1 -->
+        <section class="step" data-step="1" aria-labelledby="title-1">
+          <h1 class="step-title" id="title-1">Your income, savings and debt</h1>
+          <div class="field">
+            <label for="income"><span class="field-num">01</span>What is your gross monthly income, before tax, in Rand?</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">R</span>
+              <input type="number" id="income" name="income" min="3000" max="1000000" step="1" inputmode="decimal" placeholder="e.g. 45000" autocomplete="off">
+            </div>
+            <p class="field-error" id="error-income" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="savings"><span class="field-num">02</span>After your monthly expenses (excluding rent), how much are you typically able to save? Enter 0 if none.</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">R</span>
+              <input type="number" id="savings" name="savings" min="0" step="1" inputmode="decimal" placeholder="e.g. 5000" autocomplete="off">
+            </div>
+            <p class="field-error" id="error-savings" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="existingDebt"><span class="field-num">03</span>What is the total of your monthly debt repayments (car finance, credit cards, personal loans, store accounts)? Enter 0 if none.</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">R</span>
+              <input type="number" id="existingDebt" name="existingDebt" min="0" step="1" inputmode="decimal" placeholder="e.g. 3500" autocomplete="off">
+            </div>
+            <p class="field-error" id="error-existingDebt" role="alert"></p>
+          </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="step" data-step="2" aria-labelledby="title-2" hidden>
+          <h1 class="step-title" id="title-2">Your deposit and credit health</h1>
+          <div class="field">
+            <label for="deposit"><span class="field-num">04</span>How much do you currently have available as a deposit, in Rand?</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">R</span>
+              <input type="number" id="deposit" name="deposit" min="0" step="1" inputmode="decimal" placeholder="e.g. 250000" autocomplete="off">
+            </div>
+            <p class="field-error" id="error-deposit" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="credit"><span class="field-num">05</span>How would you describe your credit health?</label>
+            <select id="credit" name="credit">
+              <option value="" disabled selected>Select your credit band</option>
+              <option value="Excellent">Excellent (750+)</option>
+              <option value="Good">Good (660 to 749)</option>
+              <option value="Fair">Fair (610 to 659)</option>
+              <option value="Poor">Poor or not sure (below 610)</option>
+            </select>
+            <p class="field-error" id="error-credit" role="alert"></p>
+          </div>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="step" data-step="3" aria-labelledby="title-3" hidden>
+          <h1 class="step-title" id="title-3">The property you have in mind</h1>
+          <div class="field">
+            <label for="price"><span class="field-num">06</span>What is the approximate price of the property you're considering, or the typical price in your target area?</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">R</span>
+              <input type="number" id="price" name="price" min="100000" step="1" inputmode="decimal" placeholder="e.g. 1500000" autocomplete="off">
+            </div>
+            <p class="field-error" id="error-price" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="rent"><span class="field-num">07</span>What do you currently pay in rent, or what would you expect to pay for a comparable property, per month?</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">R</span>
+              <input type="number" id="rent" name="rent" min="0" step="1" inputmode="decimal" placeholder="e.g. 9000" autocomplete="off">
+            </div>
+            <p class="field-error" id="error-rent" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="monthlyCosts"><span class="field-num">08</span>Roughly how much would you expect to pay monthly for rates, levies (if applicable), and homeowner's insurance? Not sure? A common estimate is 0.8% to 1.2% of the property value per year, divided by 12.</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">R</span>
+              <input type="number" id="monthlyCosts" name="monthlyCosts" min="0" step="1" inputmode="decimal" placeholder="e.g. 1500" autocomplete="off">
+            </div>
+            <p class="field-error" id="error-monthlyCosts" role="alert"></p>
+          </div>
+        </section>
+
+        <!-- Step 4 -->
+        <section class="step" data-step="4" aria-labelledby="title-4" hidden>
+          <h1 class="step-title" id="title-4">How long would you stay?</h1>
+          <div class="field">
+            <div class="slider-head">
+              <label for="stayYears"><span class="field-num">09</span>How many years do you realistically expect to stay in this location?</label>
+              <output id="stayYearsValue" for="stayYears">5 years</output>
+            </div>
+            <input type="range" id="stayYears" name="stayYears" min="0" max="15" step="1" value="5">
+            <div class="slider-scale" aria-hidden="true"><span>0</span><span>15+</span></div>
+          </div>
+          <fieldset class="field">
+            <legend><span class="field-num">10</span>How would you rate your job and location stability over the next 3 to 5 years?</legend>
+            <div class="choices">
+              <button type="button" class="choice" data-group="jobStability" data-value="Very stable" aria-pressed="false">Very stable</button>
+              <button type="button" class="choice" data-group="jobStability" data-value="Somewhat stable" aria-pressed="false">Somewhat stable</button>
+              <button type="button" class="choice" data-group="jobStability" data-value="Uncertain" aria-pressed="false">Uncertain</button>
+              <button type="button" class="choice" data-group="jobStability" data-value="Likely to relocate" aria-pressed="false">Likely to relocate</button>
+            </div>
+            <p class="field-error" id="error-jobStability" role="alert"></p>
+          </fieldset>
+        </section>
+
+        <!-- Step 5 -->
+        <section class="step" data-step="5" aria-labelledby="title-5" hidden>
+          <h1 class="step-title" id="title-5">Two final questions</h1>
+          <fieldset class="field">
+            <legend><span class="field-num">11</span>Which matters more to you right now?</legend>
+            <div class="choices">
+              <button type="button" class="choice" data-group="preference" data-value="Flexibility" aria-pressed="false">I value the flexibility to move easily</button>
+              <button type="button" class="choice" data-group="preference" data-value="Stability" aria-pressed="false">I value the stability of owning my own place</button>
+            </div>
+            <p class="field-error" id="error-preference" role="alert"></p>
+          </fieldset>
+          <fieldset class="field">
+            <legend><span class="field-num">12</span>Are you comfortable handling property maintenance and unexpected repair costs yourself?</legend>
+            <div class="choices">
+              <button type="button" class="choice" data-group="maintenanceOk" data-value="Yes" aria-pressed="false">Yes, comfortable</button>
+              <button type="button" class="choice" data-group="maintenanceOk" data-value="No" aria-pressed="false">Prefer not to</button>
+              <button type="button" class="choice" data-group="maintenanceOk" data-value="Not sure" aria-pressed="false">Not sure</button>
+            </div>
+            <p class="field-error" id="error-maintenanceOk" role="alert"></p>
+          </fieldset>
+        </section>
+
+        <nav class="nav-row" aria-label="Question navigation">
+          <button type="button" class="btn btn-ghost" id="backBtn" hidden>Back</button>
+          <button type="button" class="btn btn-primary" id="nextBtn" disabled>Continue</button>
+        </nav>
+      </form>
+
+      <div id="results" hidden>
+        <div class="verdict">
+          <p class="result-kicker" id="resultKicker"></p>
+          <h1 class="result-title" id="resultTitle"></h1>
+          <p class="result-reason" id="resultReason"></p>
+        </div>
+
+        <section class="results-section" aria-label="The numbers">
+          <h2 class="section-head"><span class="section-num">01</span><span class="section-title">The numbers</span></h2>
+          <dl class="ledger" id="ledger"></dl>
+          <div class="compare" id="compare" hidden>
+            <div class="compare-head">
+              <p class="compare-title">Rent vs the 5% rule benchmark</p>
+              <p class="compare-fig" id="compareFig"></p>
+            </div>
+            <div class="compare-axis" id="compareAxis"></div>
+            <div class="compare-labels" id="compareLabels"></div>
+          </div>
+        </section>
+
+        <section class="results-section" id="changeSection" aria-label="What would change this" hidden>
+          <h2 class="section-head"><span class="section-num">02</span><span class="section-title">What would change this</span></h2>
+          <p class="result-change" id="resultChange"></p>
+        </section>
+
+        <section class="results-section" aria-label="The full breakdown">
+          <h2 class="section-head"><span class="section-num" id="sectionNumBreakdown">03</span><span class="section-title">The full breakdown</span></h2>
+          <details class="breakdown">
+            <summary>See the full breakdown</summary>
+            <dl class="ledger ledger-small" id="breakdownList"></dl>
+          </details>
+        </section>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-ghost" id="startOverBtn">Start over</button>
+        </div>
+        <p class="disclaimer">This tool gives a decision-support estimate based on the figures you entered and general financial rules of thumb. It is not financial, tax, or legal advice. Speak to a bond originator or financial advisor before making a purchase decision.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/calc.js"></script>
+  <script src="js/validate.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/wizard.js"></script>
+</body>
+</html>

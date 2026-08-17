@@ -1,0 +1,12 @@
+{
+  "name": "buy-vs-rent-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static buy vs rent decision tool. No build step; deploy the project root as-is.",
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  },
+  "scripts": {
+    "test": "node tests/calc.test.js && node tests/wizard.test.js && node tests/audit.test.js"
+  }
+}
